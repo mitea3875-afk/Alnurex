@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ShopMaster - Tu Tienda</title>
+<style>
+    :root {--primario: #2563eb;}
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui;}
+    header {background: #111827; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;}
+    .logo {font-size: 24px; font-weight: bold; color: var(--primario);}
+    nav a {color: white; margin: 0 15px; text-decoration: none;}
+    .hero {background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 80px 5%; text-align: center;}
+    .hero h1 {font-size: 48px; margin-bottom: 15px;}
+    .productos {padding: 50px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;}
+    .card {background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s;}
+    .card:hover {transform: translateY(-10px);}
+    .card img {width: 100%; height: 250px; object-fit: cover; background: #e5e7eb;}
+    .card-body {padding: 20px;}
+    .card h3 {margin-bottom: 10px;}
+    .precio {color: var(--primario); font-size: 22px; font-weight: bold;}
+    .btn {background: var(--primario); color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 10px; cursor: pointer; width: 100%; font-size: 16px;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ShopMaster</div>
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Productos</a>
+        <a href="#">Ofertas</a>
+        <a href="#">🛒 Carrito (0)</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Encuentra los Mejores Productos</h1>
+    <p>Calidad garantizada y envío gratis a todo el país.</p>
+</section>
+
+<section class="productos">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Producto">
+        <div class="card-body">
+            <h3>Auriculares Pro</h3>
+            <p>Sonido HD y cancelación de ruido.</p>
+            <div class="precio">$89.99</div>
+            <button class="btn">Agregar al Carrito</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Producto">
+        <div class="card-body">
+            <h3>Reloj Inteligente</h3>
+            <p>Controla tu salud y notificaciones.</p>
+            <div class="precio">$129.50</div>
+            <button class="btn">Agregar al Carrito</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500" alt="Producto">
+        <div class="card-body">
+            <h3>Gafas Premium</h3>
+            <p>Diseño moderno y protección UV.</p>
+            <div class="precio">$59.00</div>
+            <button class="btn">Agregar al Carrito</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Funcionalidad básica del carrito
+    let contador = 0;
+    const botones = document.querySelectorAll('.btn');
+    const carritoSpan = document.querySelector('nav a:last-child');
+
+    botones.forEach(btn => {
+        btn.addEventListener('click', () => {
+            contador++;
+            carritoSpan.innerHTML = `🛒 Carrito (${contador})`;
+            btn.textContent = '✅ Agregado!';
+            setTimeout(()=> btn.textContent = 'Agregar al Carrito', 1000);
+        })
+    })
+</script>
+
+</body>
+</html>

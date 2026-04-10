@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portafolio - Alnurex</title>
+<style>
+    :root {
+        --primary: #7a5cff;
+        --bg-dark: #0f0f1a;
+        --bg-card: #1a1a2e;
+        --text-light: #e0e0e0;
+        --text-muted: #aaa;
+    }
+    * {margin: 0;padding: 0;box-sizing: border-box;}
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        color: var(--text-light);
+        background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.98)), 
+                    url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    header h1 {color: white;font-size: 26px;}
+    header h1 span {color: var(--primary);}
+
+    /* 🟰 ESTILOS PARA LAS RAYITAS */
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+    .menu-toggle span {
+        width: 28px;
+        height: 3px;
+        background: white;
+        border-radius: 2px;
+    }
+
+    nav {
+        display: flex;
+        gap: 25px;
+    }
+    nav a {color: var(--text-muted);text-decoration: none;font-weight: 500;transition: color 0.3s;}
+    nav a:hover {color: white;}
+
+    /* 📱 EN CELULAR SE MUESTRA EL MENÚ */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: flex;
+        }
+        nav {
+            position: absolute;
+            top: 70px;
+            right: 5%;
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 150px;
+        }
+        nav.active {
+            display: flex;
+        }
+        nav a {
+            padding: 5px 0;
+        }
+    }
+
+    .content {padding: 120px 5% 50px;}
+    h2 {font-size: 38px;margin-bottom: 40px;color: white;text-align: center;}
+    h2 span {color: var(--primary);}
+    .cards-container {display: grid;grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));gap: 30px;max-width: 1200px;margin: auto;}
+    .card {background: var(--bg-card);padding: 30px;border-radius: 15px;border: 1px solid rgba(255,255,255,0.1);transition: all 0.3s;}
+    .card:hover {transform: translateY(-10px);border-color: var(--primary);box-shadow: 0 15px 30px rgba(0,0,0,0.4);}
+    .card h3 {color: white;margin-bottom: 15px;font-size: 22px;}
+    .card p {color: var(--text-muted);}
+
+    footer {text-align: center;padding: 30px;background: rgba(0,0,0,0.5);color: #777;margin-top: 50px;}
+    #whatsappBtn {position: fixed;bottom: 30px;right: 30px;background: #25D366;color: white;width: 60px;height: 60px;border-radius: 50%;display: flex;justify-content: center;align-items: center;font-size: 30px;text-decoration: none;box-shadow: 0 5px 15px rgba(37,211,102,0.4);z-index: 999;transition: all 0.3s;}
+    #whatsappBtn:hover {transform: scale(1.1);}
+    @keyframes pulse {0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+    #whatsappBtn {animation: pulse 2s infinite;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Alnure<span>x</span></h1>
+    
+    <!-- LAS TRES RAYITAS -->
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="navMenu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="portafolio.html">Portafolio</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<div class="cards-container">
+    <div class="card">
+        <h3>🛒 E-Commerce Completo</h3>
+        <p>Tienda en línea funcional con catálogo de productos, carrito de compras interactivo y diseño responsivo tipo Marketplace.</p>
+        <a href="ecommerce.html" target="_blank" style="color:var(--primary); font-weight:bold;">Ver Demo →</a>
+    </div>
+
+    <div class="card">
+        <h3>📊 Panel de Administración</h3>
+        <p>Dashboard profesional para gestión de negocios. Incluye estadísticas, menú lateral fijo, tarjetas informativas y estructura escalable.</p>
+        <a href="dashboard.html" target="_blank" style="color:var(--primary); font-weight:bold;">Ver Demo →</a>
+    </div>
+
+    <div class="card">
+        <h3>🔐 Login con Efecto Glassmorphism</h3>
+        <p>Pantalla de acceso moderno con efecto cristal (blur), animaciones suaves y diseño de alta calidad visual.</p>
+        <a href="login.html" target="_blank" style="color:var(--primary); font-weight:bold;">Ver Demo →</a>
+    </div>
+</div>
+
+
+<footer>© 2026 Alnurex - Todos los derechos reservados</footer>
+
+<a href="https://wa.me/593993194434?text=Hola%20vi%20tu%20p%C3%A1gina%20Alnurex%20y%20quiero%20informaci%C3%B3n%20sobre%20una%20web%20para%20mi%20negocio" id="whatsappBtn" target="_blank">💬</a>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>

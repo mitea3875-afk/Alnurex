@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Contacto - Alnurex</title>
+<style>
+    :root {
+        --primary: #7a5cff;
+        --bg-dark: #0f0f1a;
+        --bg-card: #1a1a2e;
+        --text-light: #e0e0e0;
+        --text-muted: #aaa;
+    }
+    * {margin: 0;padding: 0;box-sizing: border-box;}
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        color: var(--text-light);
+        background: linear-gradient(rgba(15, 15, 26, 0.9), rgba(15, 15, 26, 0.98)), 
+                    url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    header h1 {color: white;font-size: 26px;}
+    header h1 span {color: var(--primary);}
+
+    /* 🟰 ESTILOS PARA LAS RAYITAS */
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+    }
+    .menu-toggle span {
+        width: 28px;
+        height: 3px;
+        background: white;
+        border-radius: 2px;
+    }
+
+    nav {
+        display: flex;
+        gap: 25px;
+    }
+    nav a {color: var(--text-muted);text-decoration: none;font-weight: 500;transition: color 0.3s;}
+    nav a:hover {color: white;}
+
+    /* 📱 EN CELULAR SE MUESTRA EL MENÚ */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: flex;
+        }
+        nav {
+            position: absolute;
+            top: 70px;
+            right: 5%;
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 150px;
+        }
+        nav.active {
+            display: flex;
+        }
+        nav a {
+            padding: 5px 0;
+        }
+    }
+
+    .content {padding: 120px 5% 50px;max-width: 900px;margin: auto;}
+    h2 {font-size: 38px;margin-bottom: 30px;color: white;text-align: center;}
+    h2 span {color: var(--primary);}
+    .contact-info {background: var(--bg-card);padding: 40px;border-radius: 15px;border: 1px solid rgba(255,255,255,0.1);text-align: center;}
+    .contact-info p {font-size: 18px;margin: 15px 0;color: var(--text-muted);}
+    .contact-info a {color: var(--primary);text-decoration: none;font-weight: bold;}
+    .social-links {margin-top: 30px;display: flex;justify-content: center;gap: 20px;flex-wrap: wrap;}
+    .social-links a {background: rgba(122,92,255,0.1);color: var(--primary);padding: 12px 25px;border-radius: 50px;text-decoration: none;transition: all 0.3s;border: 1px solid var(--primary);}
+    .social-links a:hover {background: var(--primary);color: white;transform: scale(1.05);}
+    .testimonials {margin-top: 60px;}
+    .testimonials h3 {text-align: center;color: white;margin-bottom: 30px;font-size: 28px;}
+    .testimonials h3 span {color: var(--primary);}
+    .card {background: var(--bg-card);padding: 25px;border-radius: 12px;margin: 15px 0;border-left: 4px solid var(--primary);}
+    .card strong {color: white;display: block;margin-top: 10px;}
+
+    footer {text-align: center;padding: 30px;background: rgba(0,0,0,0.5);color: #777;margin-top: 50px;}
+    #whatsappBtn {position: fixed;bottom: 30px;right: 30px;background: #25D366;color: white;width: 60px;height: 60px;border-radius: 50%;display: flex;justify-content: center;align-items: center;font-size: 30px;text-decoration: none;box-shadow: 0 5px 15px rgba(37,211,102,0.4);z-index: 999;transition: all 0.3s;}
+    #whatsappBtn:hover {transform: scale(1.1);}
+    @keyframes pulse {0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+    #whatsappBtn {animation: pulse 2s infinite;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Alnure<span>x</span></h1>
+    
+    <!-- LAS TRES RAYITAS -->
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="navMenu">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="portafolio.html">Portafolio</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<div class="content">
+    <h2>Contacto</h2>
+    <div class="contact-info">
+        <p>📞 <strong>WhatsApp:</strong> <a href="https://wa.me/593XXXXXXXXX" target="_blank">+593 993194434</a></p>
+        <p>📧 <strong>Email:</strong> <a href="mailto:contacto@alnurex.com">contacto@alnurex.com</a></p>
+
+        <h3>Redes Sociales</h3>
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/18b4kz4Zp3/" target="_blank">📘 Facebook</a>
+            <a href="https://www.instagram.com/alnurex.ec?igsh=MTE2aGRlbmswbW9yeg==" target="_blank">📷 Instagram</a>
+            
+        </div>
+    </div>
+
+    <div class="testimonials">
+        <h3>Lo que dicen nuestros <span>clientes</span></h3>
+        <div class="card">
+            <p>"Necesitaba una página para mi negocio y superó mis expectativas. Se ve profesional y me ayudó a conseguir más clientes."</p>
+            <strong>- Cliente Emprendedor</strong>
+        </div>
+        <div class="card">
+            <p>"Trabajo rápido y buena atención. Me explicaron todo y el resultado fue justo lo que buscaba."</p>
+            <strong>- Negocio Local</strong>
+        </div>
+        <div class="card">
+            <p>"La página quedó moderna y fácil de usar. Sin duda volvería a trabajar con ellos."</p>
+            <strong>- Cliente Satisfecho</strong>
+        </div>
+    </div>
+</div>
+
+<footer>© 2026 Alnurex - Todos los derechos reservados</footer>
+
+<a href="https://wa.me/593993194434?text=Hola%20vi%20tu%20p%C3%A1gina%20Alnurex%20y%20quiero%20informaci%C3%B3n%20sobre%20una%20web%20para%20mi%20negocio" id="whatsappBtn" target="_blank">💬</a>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
